@@ -1,48 +1,50 @@
+use std::iter::successors;
 
+fn bouncing_ball(h: f64,  bounce: f64,  window: f64) -> i32 {
+    if h <= 0. || bounce <= 0. || bounce >= 1. || window >= h
+    {
+        -1
+    }
+    else 
+    {
+        successors(Some(h), |&new_h| Some(new_h*bounce)).take_while(|&new_h| new_h > window).count() as i32 * 2 -1
 
-
-
-    
-fn my_first_interpreter(code: &str) -> String {
-    let mut res = String::new();
-
-    code.chars().fold(0u8,|counter: u8,c| match c { '+' => counter.wrapping_add(1), '.' => {res.push(counter as char); counter},_ => counter });
-
-    res
+        
+    }
 }
-fn main()
-{
-    
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
+    fn testequal(h: f64,  bounce: f64,  window: f64, exp: i32) -> () {
+    assert_eq!(bouncing_ball(h, bounce, window), exp)
+    }
     #[test]
-    fn test_index1()
+    fn test_1()
     {
+        testequal(10.0, 0.6, 10.0, -1);
+  
+    }
+    #[test]
+    fn test_2() {
+        testequal(40.0, 0.4, 10.0, 3);
+  
+    }
 
-        assert_eq!(my_first_interpreter("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+."), "ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+    #[test]
+    fn test_3() {
+        testequal(30.0, 0.66, 1.5, 15);
     }
     #[test]
-    fn test_index2() {
-        assert_eq!(my_first_interpreter("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+.+."), "ABCDEFGHIJKLMNOPQRSTUVWXY");
-    }
-
-    #[test]
-    fn test_index3() {
-        assert_eq!(my_first_interpreter("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++."), "A");
-    }
-    #[test]
-    fn test_index4()
+    fn test_4()
     {
-        assert_eq!(my_first_interpreter("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.++."), "AC");
+        testequal(3.0, 0.66, 1.5, 3);
+  
     }
     #[test]
-    fn test_index5()
+    fn test_5()
     {
-        assert_eq!(my_first_interpreter("++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.+."), "BC");
+       testequal(3.0, 1.5, 1.5, -1);
 
     }
 }
