@@ -38,7 +38,8 @@ impl Sudoku{
                 cols[c_idx]=true;
                 boxes[b_idx]=true;
                 Some((rows,cols,boxes))
-            },).is_some()
+            },)
+            .is_some()
 
     }
 }
