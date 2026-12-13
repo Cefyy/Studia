@@ -1,0 +1,25 @@
+# Pliki wynikowe kompilacji
+*.o
+*.so
+*.a
+.*.d
+ext2fuse
+ext2test
+ext2list
+listfs
+
+# Obrazy systemu plików (debian9-ext2.img ma 510 MB – nie dodawaj go do
+# repozytorium!) i pliki pobierane przez make obraz
+*.img
+*.part
+
+# Python
+__pycache__/
+
+# Pliki sprawdzarki classroom50
+result.json
+release-body.md
+
+# Vim
+*.swp
+*~
