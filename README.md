@@ -13,3 +13,9 @@
 * React Course
 * Probability and Statistics
 * Econ
+### Semester 5 courser:
+* Machine Learning
+* Rust Course
+* Operating Systems
+* Game Botting Project
+* Software Engineering
